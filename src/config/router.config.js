@@ -1,3 +1,5 @@
+const authRouter = require('../module/auth/auth.router');
+
 const router = require('express').Router();
 
 router.get('/health', (req, res, next)=>{
@@ -8,6 +10,6 @@ router.get('/health', (req, res, next)=>{
     })
 })
 
-
+router.use('/auth', authRouter);
 
 module.exports = router;
