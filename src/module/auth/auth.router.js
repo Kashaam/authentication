@@ -1,12 +1,9 @@
+const bodyValidator = require('../../middlewares/body-validator.middleware');
+const AuthCtrl = require('./auth.controller');
+
 const authRouter = require('express').Router();
 
-authRouter.post('/register', (req, res, next)=>{
-    res.json({
-        data: null,
-        message: "User registered successfully",
-        status: "USER_REGISTRATION"
-    })
-})
+authRouter.post('/register', bodyValidator(), AuthCtrl.register);
 
 
 
